@@ -3,280 +3,673 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Talha S.</title>
-  <meta name="description" content="Talha S., software engineer. Backend, frontend and cloud since 2013, plus AI agents on the side.">
+  <title>Talha S. | Software engineer</title>
+  <meta name="description" content="Talha S., software engineer. Backend, frontend and cloud since 2013, plus AI agents that do real work.">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Talha S.">
+  <meta property="og:title" content="Talha S. | Software engineer">
   <meta property="og:description" content="Software engineer. Java, backend and cloud, data pipelines, AI agents.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://s-talha.github.io/">
   <meta property="og:image" content="https://s-talha.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #ffffff;
-      --card: #f6f7f9;
+      --bg: #ffffff;
+      --tint: #f6f7f9;
       --ink: #111318;
-      --muted: #5f6672;
-      --rule: #e6e8ec;
-      --accent: #2563eb;
-      --mark: rgba(37, 99, 235, 0.12);
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --text: #3b414b;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --blue: #2563eb;
+      --blue-soft: #eff4ff;
+      --green: #15803d;
+      --green-soft: #ecfdf3;
+      --amber: #b45309;
+      --amber-soft: #fff7ed;
       --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --wrap: 1120px;
     }
 
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16.5px/1.65 var(--sans); }
-    a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
-    a:hover { color: var(--accent); }
-    ::selection { background: var(--accent); color: var(--paper); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 6px; z-index: 100; }
+    .skip:focus { left: 16px; }
 
-    .page {
-      max-width: 1120px; margin: 0 auto; padding: 0 28px;
-      display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 72px;
+    /* header */
+    header.top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 600 17px/1 var(--sans); color: var(--ink); text-decoration: none; }
+    .mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--ink); color: #fff; font: 700 17px/1 var(--sans); letter-spacing: -0.02em; }
+    .mark b { color: #6ea8ff; font-weight: 600; }
+    nav.links { display: flex; gap: 2px; }
+    nav.links a { padding: 8px 12px; border-radius: 6px; color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; }
+    nav.links a:hover { color: var(--ink); background: var(--tint); }
+    nav.links a.active { color: var(--ink); }
+    .menu-btn { display: none; }
+
+    /* hero */
+    .hero { padding: 80px 0 88px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+    .eyebrow { font: 500 14px var(--mono); color: var(--blue); margin: 0; }
+    h1 { margin: 18px 0 0; font: 700 clamp(38px, 5.4vw, 60px)/1.06 var(--sans); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+    h1 span { color: var(--blue); }
+    .intro { margin: 22px 0 0; font-size: 19px; color: var(--text); max-width: 34em; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 8px; font: 600 15px/1 var(--sans); text-decoration: none; border: 1px solid var(--line-strong); color: var(--ink); background: #fff; cursor: pointer; }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+    .btn svg { width: 17px; height: 17px; }
+
+    /* agent run panel */
+    .run { margin: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(17,19,24,.05), 0 12px 32px -16px rgba(17,19,24,.18); overflow: hidden; }
+    .run-head { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--tint); }
+    .lights { display: flex; gap: 6px; }
+    .lights i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+    .run-file { font: 500 12.5px var(--mono); color: var(--muted); }
+    .run-task { padding: 16px 20px 4px; font-size: 13.5px; color: var(--muted); margin: 0; }
+    .run-task b { display: block; margin-top: 3px; font-weight: 600; color: var(--ink); font-size: 15px; }
+    ol.steps { list-style: none; margin: 0; padding: 12px 20px 6px; position: relative; }
+    ol.steps::before { content: ""; position: absolute; left: 36px; top: 28px; bottom: 30px; width: 1px; background: var(--line); }
+    .step { position: relative; display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: start; padding: 7px 0; opacity: .35; transition: opacity .3s; }
+    .step.on { opacity: 1; }
+    .icon { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #fff; border: 1px solid var(--line-strong); color: var(--muted); }
+    .icon svg { width: 16px; height: 16px; }
+    .step.on .icon { color: var(--blue); border-color: #bfd3fb; background: var(--blue-soft); }
+    .step[data-kind="rule"].on .icon { color: var(--amber); border-color: #fed7aa; background: var(--amber-soft); }
+    .step-title { color: var(--ink); font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+    .step-detail { margin-top: 2px; font: 400 12.5px/1.45 var(--mono); color: var(--muted); word-break: break-word; }
+    .state { font: 500 11.5px var(--mono); padding-top: 3px; color: var(--muted); white-space: nowrap; }
+    .state.done { color: var(--green); }
+    .state.running { color: var(--blue); }
+    .run-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px 14px; border-top: 1px solid var(--line); }
+    .verdict { font: 500 12.5px/1.35 var(--mono); color: var(--muted); }
+    .verdict.ok { color: var(--green); }
+    .verdict.esc { color: var(--amber); }
+    .again { font: 600 12.5px var(--mono); color: var(--ink); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: #fff; cursor: pointer; white-space: nowrap; flex: none; }
+    .again:hover { border-color: var(--ink); }
+    .again:disabled { opacity: .45; cursor: default; }
+
+    /* sections */
+    section.block { padding: 96px 0; border-top: 1px solid var(--line); }
+    section.tint { background: var(--tint); }
+    .kicker { font: 500 14px var(--mono); color: var(--blue); margin: 0 0 14px; }
+    h2 { margin: 0; font: 700 clamp(28px, 3.6vw, 40px)/1.15 var(--sans); letter-spacing: -0.02em; color: var(--ink); max-width: 22ch; text-wrap: balance; }
+    .lede { margin: 16px 0 0; max-width: 60ch; color: var(--muted); font-size: 18px; }
+    h3 { margin: 0; font: 600 20px/1.3 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+
+    /* about */
+    .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
+    .about p { margin: 0 0 16px; max-width: 62ch; }
+    ul.principles { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+    ul.principles li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; }
+    ul.principles svg { width: 18px; height: 18px; margin-top: 4px; color: var(--blue); }
+    ul.principles b { color: var(--ink); font-weight: 600; }
+
+    /* what I build */
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 44px; }
+    .card { grid-column: span 2; padding: 24px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+    .card.wide { grid-column: span 3; }
+    .card-head { display: flex; align-items: center; gap: 12px; }
+    .card-head svg { width: 22px; height: 22px; flex: none; color: var(--blue); }
+    .card p { margin: 10px 0 16px; font-size: 15.5px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .chips li { padding: 3px 9px; border-radius: 5px; background: var(--tint); border: 1px solid var(--line); font: 13px/1.5 var(--mono); color: var(--text); }
+
+    /* how I work */
+    .process { display: grid; grid-template-columns: 260px 1fr; gap: 32px; margin-top: 44px; align-items: start; }
+    .stages { display: grid; gap: 4px; }
+    .stages button { width: 100%; display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); font: 500 16px/1.2 var(--sans); text-align: left; cursor: pointer; }
+    .stages button span { font: 500 12.5px var(--mono); color: var(--muted); }
+    .stages button:hover { color: var(--ink); }
+    .stages button[aria-selected="true"] { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: 0 1px 2px rgba(17,19,24,.05); }
+    .stages button[aria-selected="true"] span { color: var(--blue); }
+    .stage-panel { padding: 30px; border-radius: 10px; background: #fff; border: 1px solid var(--line); min-height: 260px; }
+    .stage-panel p { margin: 12px 0 0; max-width: 60ch; }
+    .stage-panel ul { margin: 18px 0 0; padding-left: 20px; color: var(--muted); }
+    .stage-panel li + li { margin-top: 6px; }
+    .stage-panel li::marker { color: var(--blue); }
+
+    /* projects */
+    .projects { display: grid; gap: 24px; margin-top: 44px; }
+    .project { display: grid; grid-template-columns: 1.1fr 0.9fr; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+    .project.flip { grid-template-columns: 0.9fr 1.1fr; }
+    .project.flip .media { order: 2; border-right: 0; border-left: 1px solid var(--line); }
+    .media { background: var(--tint); display: grid; place-items: center; border-right: 1px solid var(--line); min-height: 260px; min-width: 0; }
+    .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .body { padding: 32px; display: flex; flex-direction: column; }
+    .meta { font: 500 13px var(--mono); color: var(--muted); margin-bottom: 10px; }
+    .meta .tag-new { color: var(--blue); }
+    .body p { margin: 12px 0 0; font-size: 16px; }
+    .body ul.points { margin: 14px 0 20px; padding-left: 20px; color: var(--muted); font-size: 15.5px; }
+    .body ul.points li + li { margin-top: 5px; }
+    .body ul.points li::marker { color: var(--blue); }
+    .body .chips { margin-top: auto; }
+    .repo { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-weight: 600; color: var(--blue); width: fit-content; text-decoration: none; }
+    .repo:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .flow { width: 100%; padding: 28px 24px; display: grid; gap: 18px; font: 500 12.5px/1.4 var(--mono); color: var(--text); }
+    .flow-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .flow-row small { width: 100%; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
+    .node { padding: 7px 10px; border-radius: 6px; background: #fff; border: 1px solid var(--line-strong); white-space: nowrap; }
+    .node.q { border-color: #bfd3fb; background: var(--blue-soft); color: #1e40af; }
+    .arrow { color: var(--muted); }
+    .term { width: 100%; padding: 24px 22px; display: grid; align-content: center; gap: 6px; font: 400 12.5px/1.5 var(--mono); color: var(--text); min-width: 0; }
+    .term .prompt { color: var(--ink); font-weight: 500; margin-bottom: 6px; overflow-wrap: anywhere; }
+    .term .prompt::before { content: "$ "; color: var(--muted); }
+    .term .ln { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
+    .term .ln span { overflow-wrap: anywhere; }
+    .term .ln b { font-weight: 500; color: var(--muted); }
+    .term .k-call b { color: var(--blue); }
+    .term .ok { margin-top: 6px; color: var(--green); }
+    .triage { width: 100%; padding: 26px; display: grid; gap: 10px; font: 500 13px/1.4 var(--mono); }
+    .tv-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 11px 13px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .tv-row small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+    .tag { padding: 3px 8px; border-radius: 5px; font-size: 11.5px; white-space: nowrap; }
+    .tag.auto { color: var(--green); background: var(--green-soft); }
+    .tag.human { color: var(--amber); background: var(--amber-soft); }
+    .tag.retry { color: var(--blue); background: var(--blue-soft); }
+    .wip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; padding: 18px 22px; border-radius: 10px; border: 1px dashed var(--line-strong); }
+    .wip-tag { font: 500 12px var(--mono); color: var(--amber); padding: 4px 9px; border-radius: 5px; background: var(--amber-soft); white-space: nowrap; }
+    .wip p { margin: 0; flex: 1 1 300px; font-size: 15.5px; }
+    .wip b { color: var(--ink); font-weight: 600; }
+    .wip small { color: var(--muted); font: 500 12.5px var(--mono); }
+
+    /* contact */
+    .contact { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: start; }
+    .contact .lede { font-size: 17px; }
+    .contact-note { margin-top: 24px; font-size: 15px; color: var(--muted); }
+    .contact-note a { color: var(--blue); text-underline-offset: 3px; }
+    form { padding: 28px; border-radius: 12px; border: 1px solid var(--line); background: #fff; display: grid; gap: 16px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ink); }
+    input, select, textarea { width: 100%; font: 400 15.5px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 7px; padding: 10px 12px; }
+    textarea { min-height: 140px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+    .hp { position: absolute; left: -9999px; }
+    .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .status { font-size: 14.5px; color: var(--muted); }
+    .status.ok { color: var(--green); }
+    .status.err { color: #b91c1c; }
+
+    footer { padding: 28px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 980px) {
+      .hero .wrap, .about, .process, .project, .project.flip, .contact { grid-template-columns: minmax(0, 1fr); }
+      .project.flip .media { order: 0; border-left: 0; }
+      .media { border-right: 0; border-bottom: 1px solid var(--line); }
+      .project.flip .media { border-bottom: 1px solid var(--line); }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .card, .card.wide { grid-column: span 1; }
+      .stages { grid-template-columns: repeat(3, 1fr); }
+      .stages button { grid-template-columns: 1fr; gap: 2px; padding: 10px 12px; }
+      .hero { padding-top: 56px; }
     }
-
-    /* sidebar */
-    aside { position: sticky; top: 0; align-self: start; padding: 64px 0 40px; }
-    .name { font: 400 52px/0.95 var(--serif); letter-spacing: -0.02em; margin: 0; }
-    .name i { color: var(--accent); }
-    .tagline { margin: 18px 0 0; color: var(--muted); font-size: 15.5px; max-width: 24ch; }
-    nav { margin-top: 40px; border-top: 1px solid var(--rule); }
-    nav a {
-      display: flex; justify-content: space-between; align-items: baseline;
-      padding: 9px 0; border-bottom: 1px solid var(--rule);
-      text-decoration: none; font-size: 15px;
+    @media (max-width: 760px) {
+      nav.links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; padding: 8px 16px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+      nav.links.open { display: flex; }
+      nav.links a { padding: 12px; font-size: 16px; }
+      .menu-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); cursor: pointer; }
+      .grid { grid-template-columns: 1fr; }
+      section.block { padding: 72px 0; }
+      .stages { grid-template-columns: 1fr 1fr; }
+      .stage-panel, .body, form { padding: 22px; }
+      .row2 { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 32px 1fr; }
+      .state { grid-column: 2; padding-top: 0; }
+      body { font-size: 16px; }
+      .intro { font-size: 17.5px; }
     }
-    nav a span { font: 12px var(--mono); color: var(--muted); }
-    nav a:hover span { color: var(--accent); }
-    .gh {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 28px;
-      font: 500 13.5px var(--mono); text-decoration: none;
-      padding: 8px 12px; border: 1px solid var(--ink); border-radius: 3px;
-    }
-    .gh:hover { background: var(--ink); color: var(--paper); }
-    .gh svg { width: 15px; height: 15px; }
-
-    /* content */
-    main { padding: 64px 0 40px; min-width: 0; }
-    section + section { margin-top: 88px; }
-    .label {
-      font: 500 12.5px var(--mono); color: var(--accent); text-transform: lowercase;
-      margin: 0 0 22px; display: flex; align-items: center; gap: 12px;
-    }
-    .label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
-
-    .lead { font: 400 27px/1.38 var(--serif); margin: 0 0 22px; letter-spacing: -0.005em; }
-    .lead mark { background: linear-gradient(104deg, transparent 0.6%, var(--mark) 2%, var(--mark) 97%, transparent 99%); color: inherit; padding: 0 2px; }
-    .about p:not(.label) { max-width: 62ch; }
-
-    /* project index */
-    table.index { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 64px; }
-    .index th { text-align: left; font: 500 12px var(--mono); color: var(--muted); padding: 0 12px 8px 0; border-bottom: 1px solid var(--ink); }
-    .index td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-    .index td:first-child { font: 12.5px var(--mono); color: var(--muted); width: 36px; }
-    .index td.what { color: var(--muted); }
-    .index td.lang { font: 12.5px var(--mono); white-space: nowrap; text-align: right; padding-right: 0; }
-    .index a { font-weight: 500; text-decoration: none; }
-    .index tr:hover a { color: var(--accent); }
-
-    /* project entries */
-    article.project { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding: 36px 0; border-top: 1px solid var(--rule); }
-    .meta { font: 12.5px/1.6 var(--mono); color: var(--muted); }
-    .meta .num { display: block; font: 400 34px/1 var(--serif); color: var(--accent); margin-bottom: 12px; }
-    .meta ul { list-style: none; margin: 0; padding: 0; }
-    .meta .status { display: inline-block; margin-top: 12px; padding: 2px 7px; border: 1px dashed var(--muted); border-radius: 3px; }
-    .project h3 { font: 500 26px/1.2 var(--serif); margin: 0 0 10px; letter-spacing: -0.01em; }
-    .project h3 a { text-decoration: none; }
-    .project h3 a::after { content: " \2197"; font: 15px var(--sans); color: var(--muted); }
-    .project h3 a:hover::after { color: var(--accent); }
-    .project p { margin: 0 0 12px; max-width: 64ch; }
-    .shot { margin: 20px 0 6px; background: var(--card); border: 1px solid var(--rule); padding: 8px; border-radius: 4px; }
-    .shot img { display: block; width: 100%; height: auto; border-radius: 2px; }
-    .shot figcaption { font: 12px var(--mono); color: var(--muted); padding: 8px 2px 0; }
-    pre {
-      margin: 20px 0 6px; padding: 16px 18px; overflow-x: auto;
-      background: #12161c; color: #dfe4ea; border-radius: 4px;
-      font: 12.5px/1.6 var(--mono);
-    }
-    pre .p { color: #93c5fd; }
-    pre .k { color: #8b95a3; }
-    pre .ok { color: #86efac; }
-
-    /* tools */
-    .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-    .tools div { padding: 14px 0; border-top: 1px solid var(--rule); }
-    .tools h4 { margin: 0 0 4px; font: 500 12.5px var(--mono); color: var(--accent); }
-    .tools p { margin: 0; font-size: 15px; }
-
-    footer { margin-top: 96px; padding: 24px 0 8px; border-top: 1px solid var(--rule); font: 12.5px var(--mono); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-    @media (max-width: 900px) {
-      .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px; }
-      aside { position: static; padding: 44px 0 0; }
-      .name { font-size: 44px; }
-      .tagline { max-width: none; }
-      nav { display: none; }
-      main { padding-top: 48px; }
-      .lead { font-size: 23px; }
-    }
-    @media (max-width: 620px) {
-      article.project { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 30px 0; }
-      .meta .num { display: inline; font-size: 22px; margin: 0 10px 0 0; }
-      .meta ul { display: inline; }
-      .meta li { display: inline; }
-      .meta li + li::before { content: " / "; }
-      .meta .status { margin-top: 6px; }
-      .index td.what, .index th:nth-child(3) { display: none; }
-      .tools { grid-template-columns: minmax(0, 1fr); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <aside>
-      <h1 class="name">Talha<br><i>S.</i></h1>
-      <p class="tagline">Software engineer. Java, backend and cloud, data pipelines, AI agents.</p>
-      <nav aria-label="Sections">
-        <a href="#about">About <span>01</span></a>
-        <a href="#work">Projects <span>02</span></a>
-        <a href="#tools">Tools <span>03</span></a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Talha S., back to top"><span class="mark" aria-hidden="true">T<b>.</b></span>Talha S.</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="links" id="nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#build">What I build</a>
+        <a href="#process">How I work</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a class="gh" href="https://github.com/s-talha">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        github.com/s-talha
-      </a>
-    </aside>
+    </div>
+  </header>
 
-    <main>
-      <section id="about" class="about">
-        <p class="label">about</p>
-        <p class="lead">I have been building software since 2013, on both the backend and the frontend, and I like <mark>owning a feature from the first design all the way to production</mark>, and then keeping it running.</p>
-        <p>Most of my work is services, APIs and data pipelines in the cloud, and the web apps that sit on top of them. I often end up leading design and migration work, and I enjoy helping other developers grow.</p>
-        <p>AI tools are part of how I work every day, and on the side I build AI agents and automations. My rule with those: the model can classify or draft, but anything with consequences goes through plain code I can test. Most of my code projects have a demo mode, so you can clone one and try it without an API key.</p>
-      </section>
-
-      <section id="work">
-        <p class="label">projects</p>
-
-        <table class="index">
-          <thead><tr><th></th><th>Name</th><th>What it is</th><th style="text-align:right">Built with</th></tr></thead>
-          <tbody>
-            <tr><td>01</td><td><a href="#askly">Askly</a></td><td class="what">Document Q&amp;A service</td><td class="lang">Java</td></tr>
-            <tr><td>02</td><td><a href="#helpdesk">helpdesk-mcp</a></td><td class="what">MCP server and triage agent</td><td class="lang">Python</td></tr>
-            <tr><td>03</td><td><a href="#agentdeck">Agentdeck</a></td><td class="what">Build, run and replay agents</td><td class="lang">TypeScript</td></tr>
-            <tr><td>04</td><td><a href="#triage">Support triage agent</a></td><td class="what">Ticket routing with an LLM</td><td class="lang">Python</td></tr>
-            <tr><td>05</td><td><a href="#n8n">n8n workflows</a></td><td class="what">Eight business automations</td><td class="lang">n8n</td></tr>
-            <tr><td>06</td><td><a href="#lead-agent">Real estate lead agent</a></td><td class="what">In progress</td><td class="lang">private</td></tr>
-          </tbody>
-        </table>
-
-        <article class="project" id="askly">
-          <div class="meta">
-            <span class="num">01</span>
-            <ul><li>Java 21</li><li>Spring Boot 3</li><li>Spring AI</li><li>Postgres + pgvector</li><li>Pub/Sub</li><li>Cloud Run</li><li>Terraform</li></ul>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Software engineer, building since 2013</p>
+          <h1>Backend and cloud systems, and <span>AI agents that do real work.</span></h1>
+          <p class="intro">I build services, APIs and data pipelines, the web apps on top of them, and AI agents that call real tools and stay safe when the model gets it wrong.</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">See my projects</a>
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn" href="https://github.com/s-talha">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
           </div>
-          <div>
-            <h3><a href="https://github.com/s-talha/askly">Askly</a></h3>
-            <p>A document Q&amp;A service. You upload documents and ask questions, and the answers come back with citations to the passages they are based on.</p>
-            <p>Uploads are processed in the background through a queue, with retries, a dead-letter path and idempotency keys, so a repeated upload never creates duplicates. Search combines keyword and vector matching, the data of each customer is kept separate, and it deploys to Google Cloud with Terraform. Integration tests run against a real Postgres with Testcontainers.</p>
-          </div>
-        </article>
-
-        <article class="project" id="helpdesk">
-          <div class="meta">
-            <span class="num">02</span>
-            <ul><li>Python</li><li>MCP</li><li>Pydantic</li><li>SQLite</li><li>pytest, 40 tests</li></ul>
-          </div>
-          <div>
-            <h3><a href="https://github.com/s-talha/helpdesk-mcp">Helpdesk MCP server + triage agent</a></h3>
-            <p>A small helpdesk exposed as an MCP server, so Claude Desktop or any MCP client can work with tickets. There is also an agent that connects to it and triages tickets on its own. Write tools are marked as such and can be hidden completely in read-only mode, and the agent asks before every write.</p>
-<pre><span class="p">$</span> helpdesk-agent "Triage the urgent open tickets"
-<span class="k">call  </span>  search_tickets(status=open, priority=urgent)
-<span class="k">call  </span>  get_ticket(2), get_ticket(1), get_ticket(3)
-<span class="k">call  </span>  search_kb("Teachers locked out after SSO change")
-<span class="k">call  </span>  add_comment(3, internal note)
-<span class="ok">model </span>  Left an internal note on each ticket. Nothing was sent to customers.</pre>
-          </div>
-        </article>
-
-        <article class="project" id="agentdeck">
-          <div class="meta">
-            <span class="num">03</span>
-            <ul><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Auth.js</li><li>Playwright</li></ul>
-          </div>
-          <div>
-            <h3><a href="https://github.com/s-talha/agentdeck">Agentdeck</a></h3>
-            <p>A place to build agents with tools, run them, and watch each step as it happens. Model turns and tool calls stream in live, and every run is saved so you can replay it later. The agent loop recovers from tool errors by itself, and there are end-to-end tests that check that users cannot see the agents of other users.</p>
-            <figure class="shot">
-              <img src="assets/agentdeck-demo.gif" alt="An Agentdeck run: the agent calls a calculator tool, gets the result and answers" loading="lazy" width="880" height="608">
-              <figcaption>A run streaming in, step by step</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="project" id="triage">
-          <div class="meta">
-            <span class="num">04</span>
-            <ul><li>Python</li><li>Flask</li><li>Anthropic</li><li>OpenAI</li></ul>
-          </div>
-          <div>
-            <h3><a href="https://github.com/s-talha/support-triage-agent-source">Support ticket triage agent</a></h3>
-            <p>Reads incoming support tickets, has an LLM classify them, then either answers automatically or hands the ticket to a person. The routing rules are ordinary code rather than a prompt, so they are easy to test. If classification fails, the ticket goes to a human.</p>
-          </div>
-        </article>
-
-        <article class="project" id="n8n">
-          <div class="meta">
-            <span class="num">05</span>
-            <ul><li>n8n</li><li>OpenAI</li><li>Claude</li><li>Pinecone</li><li>HubSpot</li><li>Slack</li></ul>
-          </div>
-          <div>
-            <h3><a href="https://github.com/s-talha/n8n-automation-workflows">n8n workflows</a></h3>
-            <p>Eight workflows you can import into your own n8n: lead qualification, a support inbox agent with RAG, invoice processing with Slack approval, a document chatbot, booking reminders, Stripe onboarding, content repurposing and B2B lead enrichment. Each one has its own README.</p>
-            <figure class="shot">
-              <img src="assets/n8n-lead-qualifier.png" alt="n8n canvas: a lead webhook feeds an AI agent, which routes hot, warm and cold leads" loading="lazy" width="1200" height="780">
-              <figcaption>The lead qualifier workflow</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="project" id="lead-agent">
-          <div class="meta">
-            <span class="num">06</span>
-            <span class="status">in progress</span>
-          </div>
-          <div>
-            <h3>Real estate lead agent</h3>
-            <p>An AI agent that handles incoming leads. Private repo for now.</p>
-          </div>
-        </article>
-      </section>
-
-      <section id="tools">
-        <p class="label">tools</p>
-        <div class="tools">
-          <div><h4>backend</h4><p>Java, Spring Boot, Micronaut, Python, Flask, Node.js, REST, microservices, event-driven architecture</p></div>
-          <div><h4>frontend</h4><p>React, Next.js, TypeScript, JavaScript</p></div>
-          <div><h4>cloud</h4><p>Google Cloud (Pub/Sub, Dataflow, BigQuery, Cloud Run), AWS, Azure</p></div>
-          <div><h4>data</h4><p>PostgreSQL, pgvector, Prisma, SQLite, Apache Beam, Pinecone</p></div>
-          <div><h4>infrastructure</h4><p>Kubernetes, Docker, Terraform, GitHub Actions</p></div>
-          <div><h4>ai</h4><p>Anthropic and OpenAI APIs, Spring AI, MCP, tool calling, RAG, Claude Code, Codex</p></div>
-          <div><h4>automation</h4><p>n8n, HubSpot, Slack, Stripe and webhook integrations</p></div>
-          <div><h4>testing</h4><p>JUnit, Testcontainers, Playwright, pytest, Vitest</p></div>
         </div>
-      </section>
 
-      <footer>
-        <span>&copy; 2026 Talha S.</span>
-        <span>One HTML file, no framework</span>
-      </footer>
-    </main>
-  </div>
+        <figure class="run" aria-labelledby="run-caption">
+          <div class="run-head">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="run-file" id="run-caption">support-agent, example run</span>
+          </div>
+          <p class="run-task">Customer message <b id="task-text">"Can I get a refund for order A-1042?"</b></p>
+          <ol class="steps" id="steps" aria-live="polite"></ol>
+          <div class="run-foot">
+            <span class="verdict" id="verdict">ready</span>
+            <button class="again" id="again" type="button">Run again</button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block tint" id="about">
+      <div class="wrap">
+        <div class="about">
+          <div>
+            <p class="kicker">About</p>
+            <h2>A hands-on engineer, from first design to production.</h2>
+          </div>
+          <div>
+            <p>I have been building software since 2013, on both the backend and the frontend. Most of my work is services, APIs and data pipelines in the cloud, and the web apps that sit on top of them. I like owning a feature from the first design all the way to production, and then keeping it running.</p>
+            <p>I often end up leading design and migration work, and I enjoy helping other developers grow. AI tools are part of how I work every day, and on the side I build AI agents and automations.</p>
+            <ul class="principles">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>The model suggests, code decides.</b> LLMs classify and draft. Anything with real consequences goes through rules you can read and test.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Boring in production.</b> Idempotent handlers, retries, clear ownership and alerts that mean something.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Easy to try.</b> My code projects include a demo mode, so anyone can clone and run them without an API key.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tested like it matters.</b> Unit tests for the logic, integration tests against real databases, CI on every push.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="build">
+      <div class="wrap">
+        <p class="kicker">What I build</p>
+        <h2>The kind of work I do best.</h2>
+        <p class="lede">Grouped by the problem it solves, with the tools I reach for.</p>
+        <div class="grid">
+          <article class="card wide">
+            <div class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg><h3>Backend and APIs</h3></div>
+            <p>Microservices and APIs that stay boring in production: event-driven, idempotent and easy to change.</p>
+            <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Micronaut</li><li>Python</li><li>Flask</li><li>Node.js</li><li>REST</li><li>Event-driven</li></ul>
+          </article>
+          <article class="card wide">
+            <div class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg><h3>Data and cloud</h3></div>
+            <p>Pipelines that handle large volumes of data, and the cloud setup to run them.</p>
+            <ul class="chips"><li>Google Cloud</li><li>Pub/Sub</li><li>Dataflow</li><li>BigQuery</li><li>Apache Beam</li><li>AWS</li><li>Azure</li><li>PostgreSQL</li></ul>
+          </article>
+          <article class="card">
+            <div class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg><h3>AI agents and automation</h3></div>
+            <p>Agents that call your real systems through typed tools, and automations that save hours.</p>
+            <ul class="chips"><li>Anthropic API</li><li>OpenAI API</li><li>Spring AI</li><li>MCP</li><li>RAG</li><li>n8n</li><li>Claude Code</li><li>Codex</li></ul>
+          </article>
+          <article class="card">
+            <div class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg><h3>Web apps</h3></div>
+            <p>Front ends people can actually use, wired to clean APIs.</p>
+            <ul class="chips"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li></ul>
+          </article>
+          <article class="card">
+            <div class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><h3>Delivery and testing</h3></div>
+            <p>Pipelines that test every push and releases you can repeat.</p>
+            <ul class="chips"><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>GitHub Actions</li><li>JUnit</li><li>Testcontainers</li><li>Playwright</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tint" id="process">
+      <div class="wrap">
+        <p class="kicker">How I work</p>
+        <h2>From a rough idea to something that runs in production.</h2>
+        <p class="lede">The same five steps, whether it is a backend service or an AI agent.</p>
+        <div class="process">
+          <div class="stages" role="tablist" aria-label="Stages" id="stages"></div>
+          <div class="stage-panel" role="tabpanel" id="stage-panel" tabindex="0"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <div class="wrap">
+        <p class="kicker">Projects</p>
+        <h2>Open source, built to be cloned and run.</h2>
+        <p class="lede">The code projects run in a demo mode without an API key and have tests in CI. The n8n workflows import straight into your own instance.</p>
+        <div class="projects">
+
+          <article class="project">
+            <div class="media">
+              <div class="flow" aria-hidden="true">
+                <div class="flow-row"><small>upload</small><span class="node">POST /documents</span><span class="arrow">&rarr;</span><span class="node">outbox</span><span class="arrow">&rarr;</span><span class="node q">Pub/Sub</span><span class="arrow">&rarr;</span><span class="node">worker</span></div>
+                <div class="flow-row"><small>index</small><span class="node">extract text</span><span class="arrow">&rarr;</span><span class="node">chunk</span><span class="arrow">&rarr;</span><span class="node">embed</span><span class="arrow">&rarr;</span><span class="node q">Postgres + pgvector</span></div>
+                <div class="flow-row"><small>ask</small><span class="node">POST /ask</span><span class="arrow">&rarr;</span><span class="node">keyword + vector search</span><span class="arrow">&rarr;</span><span class="node q">LLM</span><span class="arrow">&rarr;</span><span class="node">answer + citations</span></div>
+              </div>
+            </div>
+            <div class="body">
+              <span class="meta">Java 21, Spring Boot 3, Google Cloud <span class="tag-new">&middot; new</span></span>
+              <h3>Askly</h3>
+              <p>A document Q&amp;A service. You upload documents and ask questions, and the answers come back with citations to the passages they are based on.</p>
+              <ul class="points">
+                <li>Uploads are processed in the background through a queue, with retries, a dead-letter path and idempotency keys</li>
+                <li>Keyword and vector search combined, with the data of each customer kept separate</li>
+                <li>Deploys to Cloud Run, Cloud SQL and Pub/Sub with Terraform, and integration tests run against a real Postgres</li>
+              </ul>
+              <ul class="chips"><li>Spring AI</li><li>pgvector</li><li>Pub/Sub</li><li>Terraform</li><li>Testcontainers</li></ul>
+              <a class="repo" href="https://github.com/s-talha/askly">View on GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project flip">
+            <div class="media">
+              <div class="term" aria-hidden="true">
+                <div class="prompt">helpdesk-agent "Triage the urgent open tickets"</div>
+                <div class="ln"><b>model</b><span>I will find the urgent open tickets first.</span></div>
+                <div class="ln k-call"><b>call</b><span>search_tickets(status=open, priority=urgent)</span></div>
+                <div class="ln k-call"><b>call</b><span>get_ticket(2), get_ticket(1), get_ticket(3)</span></div>
+                <div class="ln k-call"><b>call</b><span>search_kb("Teachers locked out after SSO change")</span></div>
+                <div class="ln"><b>result</b><span>sso-setup: Setting up single sign-on</span></div>
+                <div class="ln k-call"><b>call</b><span>add_comment(3, internal note)</span></div>
+                <div class="ln"><b>model</b><span>Left an internal note on each ticket. Nothing sent to customers.</span></div>
+                <div class="ok">CI passing, 40 tests</div>
+              </div>
+            </div>
+            <div class="body">
+              <span class="meta">Python, Model Context Protocol</span>
+              <h3>Helpdesk MCP server and triage agent</h3>
+              <p>A support helpdesk exposed as an MCP server that Claude Desktop or any MCP client can use, plus an agent that connects to it over MCP and triages tickets on its own.</p>
+              <ul class="points">
+                <li>Typed, validated tools with read-only and write annotations, and a read-only mode that hides write tools entirely</li>
+                <li>The agent asks a person before every write, keeps to a step limit, and every write is audited</li>
+                <li>40 tests through a real MCP client, including the server running as a subprocess</li>
+              </ul>
+              <ul class="chips"><li>Python</li><li>MCP</li><li>Pydantic</li><li>SQLite</li><li>pytest</li></ul>
+              <a class="repo" href="https://github.com/s-talha/helpdesk-mcp">View on GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="media"><img src="assets/agentdeck-demo.gif" alt="An Agentdeck run streaming in: the agent calls a calculator tool, gets the result and answers" loading="lazy" width="880" height="608"></div>
+            <div class="body">
+              <span class="meta">Next.js, TypeScript, PostgreSQL</span>
+              <h3>Agentdeck</h3>
+              <p>Build AI agents with tools, run them, and watch every step they take. Model turns and tool calls stream in live, and every run is saved as a replayable trace.</p>
+              <ul class="points">
+                <li>Agent loop that recovers from tool errors on its own</li>
+                <li>Server-Sent Events streaming, with every step stored in Postgres</li>
+                <li>Unit and end-to-end tests in CI, including a check that users cannot see the agents of other users</li>
+              </ul>
+              <ul class="chips"><li>Next.js</li><li>Prisma</li><li>Auth.js</li><li>Playwright</li></ul>
+              <a class="repo" href="https://github.com/s-talha/agentdeck">View on GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project flip">
+            <div class="media">
+              <div class="triage" aria-hidden="true">
+                <div class="tv-row"><span>"How do I export my invoices?"<small>how_to, low risk</small></span><span class="tag auto">auto reply</span></div>
+                <div class="tv-row"><span>"I will take legal action"<small>legal threat, sensitive</small></span><span class="tag human">to a person</span></div>
+                <div class="tv-row"><span>"Charged twice this month"<small>classifier timeout, retried</small></span><span class="tag retry">retry, then route</span></div>
+              </div>
+            </div>
+            <div class="body">
+              <span class="meta">Python, Flask</span>
+              <h3>Support ticket triage agent</h3>
+              <p>Reads incoming support tickets, classifies them with an LLM, and decides whether to answer automatically or hand off to a person.</p>
+              <ul class="points">
+                <li>Routing rules are plain code, not the model, so they can be tested and audited</li>
+                <li>Retries with backoff, and a ticket goes to a human if classification fails</li>
+                <li>A step-by-step trace for every decision</li>
+              </ul>
+              <ul class="chips"><li>Python</li><li>Flask</li><li>Anthropic</li><li>OpenAI</li></ul>
+              <a class="repo" href="https://github.com/s-talha/support-triage-agent-source">View on GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="media"><img src="assets/n8n-lead-qualifier.png" alt="An n8n workflow: a lead webhook feeds an AI agent, which routes hot, warm and cold leads" loading="lazy" width="1200" height="780"></div>
+            <div class="body">
+              <span class="meta">n8n, AI agents, RAG</span>
+              <h3>n8n automation workflows</h3>
+              <p>Eight importable workflows for real business processes: lead qualification, a support inbox agent, invoice processing, a RAG chatbot, booking reminders, customer onboarding and more.</p>
+              <ul class="points">
+                <li>AI agents with tools, memory and structured output, using OpenAI and Claude</li>
+                <li>RAG pipelines that load documents into Pinecone and answer from them with citations</li>
+                <li>Confidence checks, Slack approvals and error alerts before anything risky happens</li>
+              </ul>
+              <ul class="chips"><li>n8n</li><li>Pinecone</li><li>HubSpot</li><li>Slack</li><li>Stripe</li></ul>
+              <a class="repo" href="https://github.com/s-talha/n8n-automation-workflows">View on GitHub &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="wip">
+          <span class="wip-tag">In progress</span>
+          <p><b>Real estate lead agent.</b> An AI agent that handles incoming leads.</p>
+          <small>Private repo</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tint" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2>Have a project or a role in mind?</h2>
+            <p class="lede">I am open to freelance projects and full-time roles. Tell me a bit about what you need and I will get back to you.</p>
+            <p class="contact-note">You can also find my code on <a href="https://github.com/s-talha">GitHub</a>.</p>
+          </div>
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="39ef9a7c-adc8-443b-b811-bc7512cf3b74">
+            <input type="hidden" name="subject" value="New message from s-talha.github.io">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="row2">
+              <label>Name<input type="text" name="name" autocomplete="name" required></label>
+              <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            </div>
+            <label>Message<textarea name="message" required placeholder="A few lines about the project, timeline or role"></textarea></label>
+            <div class="form-foot">
+              <button class="btn primary" type="submit">Send message</button>
+              <span class="status" id="form-status" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Talha S.</span>
+      <span>Hand-written HTML, no framework</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // hero: example agent run
+      const icons = {
+        model: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>',
+        tool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg>',
+        result: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M8 8h8M8 16h5"/></svg>',
+        rule: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>',
+      };
+      const runs = [
+        {
+          task: '"Can I get a refund for order A-1042?"',
+          steps: [
+            ["model", "Model plans", "look up the order, then check the refund policy"],
+            ["tool", "Calls get_order", 'get_order("A-1042")'],
+            ["result", "Order found", "delivered 32 days ago, 1,290 kr"],
+            ["rule", "Policy check in code", "refunds need delivery within 30 days"],
+            ["model", "Model drafts", "internal note with the order history"],
+          ],
+          verdict: ["esc", "sent to a person: outside the refund window"],
+        },
+        {
+          task: '"Where is my order B-2207?"',
+          steps: [
+            ["model", "Model plans", "find the order and its shipment"],
+            ["tool", "Calls get_order", 'get_order("B-2207")'],
+            ["result", "Order found", "shipped 2 days ago, tracking 4471"],
+            ["rule", "Policy check in code", "tracking questions can be answered automatically"],
+            ["model", "Model drafts", "reply with the tracking link"],
+          ],
+          verdict: ["ok", "answered automatically in 1.8 s"],
+        },
+      ];
+      const list = document.getElementById("steps");
+      const verdict = document.getElementById("verdict");
+      const again = document.getElementById("again");
+      const taskText = document.getElementById("task-text");
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let which = 0, timers = [];
+
+      function render(run) {
+        taskText.textContent = run.task;
+        list.innerHTML = "";
+        run.steps.forEach(([kind, title, detail]) => {
+          const li = document.createElement("li");
+          li.className = "step";
+          li.dataset.kind = kind;
+          li.innerHTML = `<span class="icon" aria-hidden="true">${icons[kind]}</span><div><div class="step-title"></div><div class="step-detail"></div></div><span class="state">queued</span>`;
+          li.querySelector(".step-title").textContent = title;
+          li.querySelector(".step-detail").textContent = detail;
+          list.appendChild(li);
+        });
+      }
+      function finish(run) {
+        list.querySelectorAll(".step").forEach((li) => { li.classList.add("on"); const s = li.querySelector(".state"); s.textContent = "done"; s.className = "state done"; });
+        verdict.textContent = run.verdict[1];
+        verdict.className = "verdict " + run.verdict[0];
+        again.disabled = false;
+      }
+      function play() {
+        timers.forEach(clearTimeout); timers = [];
+        const run = runs[which];
+        render(run);
+        again.disabled = true;
+        verdict.className = "verdict";
+        if (reduce) { finish(run); return; }
+        verdict.textContent = "running";
+        const items = [...list.children];
+        items.forEach((li, i) => {
+          timers.push(setTimeout(() => {
+            if (i > 0) { const prev = items[i - 1].querySelector(".state"); prev.textContent = "done"; prev.className = "state done"; }
+            li.classList.add("on");
+            const s = li.querySelector(".state"); s.textContent = "running"; s.className = "state running";
+          }, 400 + i * 700));
+        });
+        timers.push(setTimeout(() => finish(run), 400 + items.length * 700));
+      }
+      again.addEventListener("click", () => { which = (which + 1) % runs.length; play(); });
+      play();
+
+      // how I work
+      const stages = [
+        ["Understand", "Start from the real problem.", "I talk to the people who will use it and map how the work happens today: the inputs, the decisions, the edge cases, and what a mistake costs.", ["What the system has to do, and what it must never do", "Where the data comes from and who owns it", "A short written goal everyone agrees on"]],
+        ["Design", "Keep the moving parts few and clear.", "I sketch the services, data and events before writing code. For AI features, the model gets narrow jobs like classifying or drafting, and business rules stay in code.", ["API contracts and data models first", "Events and queues where work can happen later", "Failure paths and retries written down early"]],
+        ["Build", "Small, typed, observable pieces.", "I build in small steps that can be reviewed and shipped on their own, with logs, metrics and traces from day one.", ["Clean APIs the rest of the stack can call", "Idempotent handlers, so a retry never does damage", "A demo mode, so it can be tried without keys"]],
+        ["Test", "Prove it works before anyone relies on it.", "Unit tests for the logic and integration tests against real databases and queues. For AI features, a test set of real cases, so a bad prompt change fails the build.", ["Tests in CI on every push, not one-off checks", "Integration tests with Testcontainers", "Evaluation sets for anything that uses a model"]],
+        ["Ship and run", "Release in steps, and keep watching.", "Changes go out behind flags and in stages, with a clear owner and a way back. After launch, dashboards and alerts catch problems early.", ["Docker, Terraform and CI so every release is repeatable", "Gradual rollouts with a rollback plan", "Monitoring for errors, latency and cost"]],
+      ];
+      const tabs = document.getElementById("stages");
+      const panel = document.getElementById("stage-panel");
+      stages.forEach(([name], i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.setAttribute("role", "tab"); b.id = "stage-tab-" + i;
+        b.setAttribute("aria-controls", "stage-panel");
+        b.innerHTML = `<span>0${i + 1}</span>${name}`;
+        b.addEventListener("click", () => select(i));
+        b.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); select((i + 1) % stages.length, true); }
+          if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); select((i - 1 + stages.length) % stages.length, true); }
+        });
+        tabs.appendChild(b);
+      });
+      function select(i, focus) {
+        [...tabs.children].forEach((b, j) => { b.setAttribute("aria-selected", String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+        const [, title, text, points] = stages[i];
+        panel.setAttribute("aria-labelledby", "stage-tab-" + i);
+        panel.innerHTML = `<h3></h3><p></p><ul>${points.map(() => "<li></li>").join("")}</ul>`;
+        panel.querySelector("h3").textContent = title;
+        panel.querySelector("p").textContent = text;
+        panel.querySelectorAll("li").forEach((li, k) => (li.textContent = points[k]));
+        if (focus) tabs.children[i].focus();
+      }
+      select(0);
+
+      // mobile nav and active link
+      const nav = document.getElementById("nav");
+      const menu = document.querySelector(".menu-btn");
+      menu.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menu.setAttribute("aria-expanded", String(open));
+        menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+      nav.addEventListener("click", (e) => { if (e.target.closest("a")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+      const links = [...nav.querySelectorAll("a")];
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id)); });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      ["about", "build", "process", "projects", "contact"].forEach((id) => io.observe(document.getElementById(id)));
+
+      // contact form (Web3Forms)
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (form.access_key.value.startsWith("YOUR_")) {
+          status.textContent = "The form is not connected yet.";
+          status.className = "status err";
+          return;
+        }
+        const button = form.querySelector("button[type=submit]");
+        button.disabled = true;
+        status.textContent = "Sending...";
+        status.className = "status";
+        try {
+          const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.message || "Request failed");
+          form.reset();
+          status.textContent = "Thanks, your message is on its way. I will reply soon.";
+          status.className = "status ok";
+        } catch (err) {
+          status.textContent = "Something went wrong. Please try again in a moment.";
+          status.className = "status err";
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
